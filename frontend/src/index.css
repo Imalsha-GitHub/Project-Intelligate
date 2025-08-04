@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-neutral-200 dark:border-chatgpt-dark-border;
+  }
+  body {
+    @apply bg-chatgpt-light-bg text-chatgpt-light-text dark:bg-chatgpt-dark-bg dark:text-chatgpt-dark-text;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-neutral-700 hover:bg-neutral-800 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-chatgpt-light-surface hover:bg-chatgpt-light-surface-hover text-chatgpt-light-text font-medium py-2 px-4 rounded-lg transition-all duration-200 border border-chatgpt-light-border;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-chatgpt-dark-surface hover:bg-chatgpt-dark-surface-hover text-chatgpt-dark-text border-chatgpt-dark-border;
+  }
+
+  .input-primary {
+    @apply w-full px-3 py-2 border border-chatgpt-light-border rounded-lg focus:ring-2 focus:ring-neutral-400 focus:border-neutral-400 transition-colors duration-200;
+  }
+
+  .dark .input-primary {
+    @apply bg-chatgpt-dark-surface border-chatgpt-dark-border text-chatgpt-dark-text placeholder-chatgpt-dark-text-secondary focus:border-neutral-500;
+  }
+
+  .card {
+    @apply bg-chatgpt-light-bg rounded-xl shadow-sm border border-chatgpt-light-border;
+  }
+
+  .dark .card {
+    @apply bg-chatgpt-dark-surface border-chatgpt-dark-border;
+  }
+
+  .chat-message {
+    @apply mb-4 sm:mb-6 animate-slide-in;
+  }
+
+  .chat-message.user {
+    @apply mx-auto max-w-3xl;
+  }
+
+  .chat-message.assistant {
+    @apply mx-auto max-w-full;
+  }
+
+  .message-bubble {
+    @apply px-4 py-3 sm:px-6 sm:py-4 rounded-2xl;
+  }
+
+  .message-bubble.user {
+    @apply bg-neutral-700 text-white;
+  }
+
+  .message-bubble.assistant {
+    @apply bg-chatgpt-light-surface text-chatgpt-light-text;
+  }
+
+  .dark .message-bubble.assistant {
+    @apply bg-chatgpt-dark-surface text-chatgpt-dark-text;
+  }
+
+  .sidebar-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200;
+  }
+
+  .sidebar-item.active {
+    @apply bg-chatgpt-light-surface-hover text-chatgpt-light-text;
+  }
+
+  .dark .sidebar-item.active {
+    @apply bg-chatgpt-dark-surface-hover text-chatgpt-dark-text;
+  }
+
+  .sidebar-item:hover {
+    @apply bg-chatgpt-light-surface-hover;
+  }
+
+  .dark .sidebar-item:hover {
+    @apply bg-chatgpt-dark-surface-hover;
+  }
+}
+
+/* Dark mode styles */
+:root {
+  --toast-bg: #363636;
+  --toast-color: #fff;
+}
+
+.dark {
+  --toast-bg: #1f2937;
+  --toast-color: #f9fafb;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background-color: rgb(243 244 246);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(209 213 219);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(156 163 175);
+}
+
+/* Loading animation */
+.typing-indicator {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.typing-indicator span {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: rgb(156 163 175);
+  border-radius: 9999px;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary {
+    @apply min-h-[44px] text-base;
+  }
+
+  .sidebar-item {
+    @apply min-h-[44px] text-base;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply min-h-[44px] text-base;
+  }
+}
+
+/* Responsive utilities */
+.container-responsive {
+  @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.text-responsive {
+  @apply text-sm sm:text-base;
+}
+
+.spacing-responsive {
+  @apply p-3 sm:p-4 lg:p-6;
+}
+
+/* Hide scrollbar on mobile for cleaner look */
+@media (max-width: 768px) {
+  .custom-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .custom-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Keyboard navigation improvements */
+.focus-visible:focus {
+  @apply outline-none ring-2 ring-neutral-400 ring-offset-2 ring-offset-white dark:ring-offset-chatgpt-dark-bg;
+}
+
+/* Animation for slide in */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* ChatGPT-like interface animations */
+.chat-interface-enter {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.chat-interface-exit {
+  animation: fadeOutDown 0.3s ease-in;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Centered input styling */
+.centered-input {
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.centered-input:focus {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.dark .centered-input {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dark .centered-input:focus {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Welcome screen animations - Enhanced for middle centering */
+.welcome-animation {
+  animation: welcomeSlideIn 0.8s ease-out;
+  /* Ensure full height utilization for true centering */
+  min-height: calc(100vh - 140px); /* Account for header height */
+}
+
+@keyframes welcomeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Suggestion cards hover effect */
+.suggestion-card {
+  transition: all 0.2s ease-in-out;
+  transform: translateY(0);
+}
+
+.suggestion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.dark .suggestion-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Safe area padding for mobile devices */
+@supports (padding: max(0px)) {
+  .safe-area-padding {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
